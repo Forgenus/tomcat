@@ -1,0 +1,10 @@
+tomcat:
+  replicaCount: 1
+  image:
+    repository: forgen/tomcat
+    tag: latest
+    pullPolicy: Always
+  port: 8080
+  targetPort: 8080
+  nodePort: 32080
+  portName: http      
