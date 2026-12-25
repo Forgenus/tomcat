@@ -16,19 +16,3 @@ spec:
       - name: tomcat-container
         image: "{{ .Values.tomcat.image.repository}}:{{ .Values.tomcat.image.tag }}"
         imagePullPolicy: {{ .Values.tomcat.image.pullPolicy}}
-
----
-
-apiVersion: v1
-kind: Service
-metadata:
-  name: tomcat-service
-spec:
-  type: NodePort
-  selector:
-    app: tomcat
-  ports:
-  - port: {{ .Values.tomcat.port}}
-    targetPort: {{ .Values.tomcat.targetPort}}
-    nodePort: {{ .Values.tomcat.nodePort}}
-    name: {{ .Values.tomcat.portName}}      
